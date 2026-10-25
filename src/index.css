@@ -1,0 +1,373 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Themes. Colour tokens are RGB channels so Tailwind can apply opacity (bg-ink/5).
+ * --orb-* colour the 3D glass orb and its CSS fallback.
+ */
+@layer base {
+  :root,
+  [data-theme="paper"] {
+    --paper: 246 244 239;
+    --surface: 252 251 248;
+    --ink: 23 24 28;
+    --muted: 84 88 97;
+    --rule: 219 214 204;
+    --accent: 170 59 22;
+    --accent-ink: 255 255 255;
+    --accent-soft: 244 226 214;
+    --orb-a: 240 138 93;
+    --orb-b: 250 196 160;
+    --orb-c: 214 106 64;
+    --glass: 0.72;
+    color-scheme: light;
+  }
+
+  [data-theme="ink"] {
+    --paper: 18 19 22;
+    --surface: 26 28 32;
+    --ink: 236 234 229;
+    --muted: 164 167 174;
+    --rule: 47 50 56;
+    --accent: 240 138 93;
+    --accent-ink: 18 19 22;
+    --accent-soft: 58 36 27;
+    --orb-a: 240 138 93;
+    --orb-b: 255 190 150;
+    --orb-c: 190 80 40;
+    --glass: 0.7;
+    color-scheme: dark;
+  }
+
+  [data-theme="visionos"] {
+    --paper: 14 17 27;
+    --surface: 25 30 44;
+    --ink: 242 244 250;
+    --muted: 163 171 190;
+    --rule: 48 56 76;
+    --accent: 167 139 250;
+    --accent-ink: 14 17 27;
+    --accent-soft: 44 38 78;
+    --orb-a: 14 165 233;
+    --orb-b: 103 232 249;
+    --orb-c: 139 92 246;
+    --glass: 0.6;
+    color-scheme: dark;
+  }
+
+  [data-theme="neon"] {
+    --paper: 9 5 20;
+    --surface: 22 13 40;
+    --ink: 232 253 255;
+    --muted: 150 196 210;
+    --rule: 58 40 92;
+    --accent: 34 231 242;
+    --accent-ink: 9 5 20;
+    --accent-soft: 24 48 64;
+    --orb-a: 236 72 153;
+    --orb-b: 34 231 242;
+    --orb-c: 168 85 247;
+    --glass: 0.55;
+    color-scheme: dark;
+  }
+
+  [data-theme="matte"] {
+    --paper: 19 19 19;
+    --surface: 29 29 29;
+    --ink: 244 244 244;
+    --muted: 160 160 160;
+    --rule: 50 50 50;
+    --accent: 236 236 236;
+    --accent-ink: 19 19 19;
+    --accent-soft: 48 48 48;
+    --orb-a: 200 200 200;
+    --orb-b: 255 255 255;
+    --orb-c: 120 120 120;
+    --glass: 0.7;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page container: grows on wide screens so the side margins stay modest; text keeps its own max widths. */
+  .page-x {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8 xl:max-w-[80rem] xl:px-10 2xl:max-w-[86rem] min-[1800px]:max-w-[96rem];
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl;
+  }
+
+  .page-title {
+    @apply font-serif text-5xl leading-[1] tracking-tight sm:text-6xl lg:text-7xl;
+  }
+
+  /* Frosted glass panel: translucent surface over the 3D background. */
+  .glass {
+    background-color: rgb(var(--surface) / var(--glass));
+    @apply rounded-2xl border border-rule backdrop-blur-md;
+  }
+
+  .lift {
+    @apply transition-[transform,border-color,box-shadow] duration-300 ease-out;
+  }
+  .lift:hover,
+  .lift:focus-within {
+    @apply -translate-y-1 border-accent/50;
+    box-shadow:
+      0 18px 40px -22px rgb(var(--ink) / 0.45),
+      0 0 0 1px rgb(var(--accent) / 0.12),
+      0 0 32px -8px rgb(var(--accent) / 0.35);
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[0.95rem] font-medium transition-[background-color,color,border-color,box-shadow] duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-accent hover:text-accent-ink;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 28px -6px rgb(var(--accent) / 0.6);
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink/20 text-ink backdrop-blur-sm hover:border-ink hover:bg-ink/5;
+  }
+
+  .text-link {
+    @apply underline decoration-ink/25 decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-rule bg-surface/80 px-2.5 py-0.5 font-mono text-[0.72rem] text-muted;
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, rgb(var(--accent)), rgb(var(--orb-a)) 55%, rgb(var(--orb-b)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/* Page enter */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.page-enter {
+  animation: page-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Scroll reveal (see Reveal.tsx). Content stays visible if JS or IntersectionObserver is missing. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms ease,
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Infinite marquee. The track holds the content twice and slides by half its width. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+[data-effects="lite"] .marquee-track {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* CSS fallback orb (lite mode, no WebGL, or while the 3D scene loads) */
+@keyframes orb-breathe {
+  50% {
+    transform: scale(1.04) translateY(-8px);
+  }
+}
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orb-fallback {
+  animation: orb-breathe 9s ease-in-out infinite;
+}
+.orb-ring {
+  animation: orb-spin 40s linear infinite;
+}
+[data-effects="lite"] .orb-fallback,
+[data-effects="lite"] .orb-ring {
+  animation: none;
+}
+
+/* Icon nudge on hover for skill cards */
+@keyframes icon-float {
+  50% {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+}
+.group:hover .icon-float {
+  animation: icon-float 1.2s ease-in-out infinite;
+}
+
+/* Dialog enter */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.dialog-overlay[data-state="open"] {
+  animation: overlay-in 160ms ease-out;
+}
+.dialog-panel[data-state="open"] {
+  animation: panel-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Theme menu */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.menu-content[data-state="open"] {
+  animation: menu-in 140ms ease-out;
+}
+
+/* Skill chips pop in one after another once their card is revealed. */
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+[data-reveal="shown"] .skill-chip {
+  animation: chip-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 220ms);
+}
+
+/* Near-black brand logos (Next.js, Express, JWT…) take the text colour on dark themes so they stay visible. */
+.dark .dark-brand {
+  color: rgb(var(--ink)) !important;
+}
+
+/* CSS logo orbit around the fallback orb; items counter-rotate to stay upright. */
+@keyframes logo-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes logo-orbit-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.logo-orbit {
+  animation: logo-orbit 60s linear infinite;
+}
+.logo-orbit-item {
+  animation: logo-orbit-reverse 60s linear infinite;
+}
+[data-effects="lite"] .logo-orbit,
+[data-effects="lite"] .logo-orbit-item {
+  animation: none;
+}
+[data-effects="lite"] .animate-ping {
+  animation: none;
+}
+
+/* Outlined numerals on project covers. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgb(var(--accent) / 0.75);
+  text-shadow: 0 0 18px rgb(var(--accent) / 0.25);
+}
+
+/* Mobile menu items slide in one after another. */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+#mobile-nav:not([hidden]) .menu-item {
+  animation: menu-item-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shubhamkushvanshi.vercel.app/sitemap.xml
