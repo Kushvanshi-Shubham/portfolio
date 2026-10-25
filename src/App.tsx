@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Background from "@/components/Background";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
@@ -8,7 +10,7 @@ import ProjectDialog from "@/components/ProjectDialog";
 import { getProject } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { EffectsContext, useEffectsState } from "@/lib/performance";
-import { RouterContext, useRouteState, type PageKey } from "@/lib/route";
+import { RouterContext, pagePaths, useRouteState, type PageKey } from "@/lib/route";
 import { useTheme } from "@/lib/theme";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
@@ -17,6 +19,9 @@ import HomePage from "@/pages/HomePage";
 import ProjectsPage from "@/pages/ProjectsPage";
 import ResumePage from "@/pages/ResumePage";
 import SkillsPage from "@/pages/SkillsPage";
+
+// Vercel Web Analytics + Speed Insights (cookieless) run only on the deployed site, not locally or in tests.
+const onVercel = import.meta.env.PROD && typeof window !== "undefined" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
 
 const titles: Record<PageKey, string> = {
   home: `${profile.name} · ${profile.title}`,
@@ -119,6 +124,12 @@ export default function App() {
         {page !== "home" && !notFound ? <Footer /> : null}
         {page !== "home" && <BackToTop />}
         {page === "projects" && <ProjectDialog project={activeProject} onClose={closeProject} onNavigate={openProject} />}
+        {onVercel && (
+          <>
+            <Analytics />
+            <SpeedInsights route={notFound ? "/404" : slug ? "/projects/[slug]" : pagePaths[page ?? "home"]} />
+          </>
+        )}
       </EffectsContext.Provider>
     </RouterContext.Provider>
   );
