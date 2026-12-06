@@ -36,7 +36,7 @@ import {
   siWhatsapp,
   siZod,
 } from "simple-icons";
-import { Boxes, Cloud, Database, Gauge, Layers, Mic, RefreshCw, Scale, Server, ShieldCheck, SquareTerminal, Workflow, type LucideIcon } from "lucide-react";
+import { Boxes, Cloud, Database, Gauge, Layers, Mic, ScanEye, Vote, RefreshCw, Scale, Server, ShieldCheck, SquareTerminal, Workflow, type LucideIcon } from "lucide-react";
 
 /**
  * Logos for the technologies named in profile.ts and projects.ts.
@@ -120,6 +120,10 @@ const marks: Record<string, TechMark> = {
   "azure app service": generic("Azure", Cloud),
   powershell: generic("PowerShell", SquareTerminal),
   "claude code": brand(siClaude),
+  "openai vision api": generic("OpenAI", ScanEye),
+  "claude api": brand(siClaude),
+  "multi-model voting": generic("Voting", Vote),
+  "structured output validation": generic("Validate", ShieldCheck),
 };
 
 export function techMark(name: string): TechMark | undefined {

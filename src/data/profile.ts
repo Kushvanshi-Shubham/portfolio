@@ -131,7 +131,7 @@ export const experience: Job[] = [
       {
         title: "Software Developer",
         period: "Sep 2025 – Aug 2026",
-        summary: "Full-stack development of internal tools for buyers, vendors and quality teams, an Azure API platform, and the first SAP → Snowflake pipelines.",
+        summary: "Full-stack development of internal tools for buyers, vendors and quality teams, an AI article-creation app, an Azure API platform, and the first SAP → Snowflake pipelines.",
         groups: [
           {
             heading: "Supplier Relationship Management (SRM) portal",
@@ -148,6 +148,14 @@ export const experience: Job[] = [
               "Ran the platform that serves about 95 on-prem SQL Server tables as REST APIs (Microsoft Data API Builder on Azure App Service), with a one-click deployment manager.",
               "Rebuilt deploys as server-side Azure Container Registry builds with a “verified live” check: from hanging forever to about 2 minutes, with no more false successes.",
               "Isolated a 30-hour site-to-site VPN outage to the office edge device from IKEv2 logs (KQL), and added automated recovery within about 1.5 minutes of the tunnel returning.",
+            ],
+          },
+          {
+            heading: "AI article-creation app",
+            points: [
+              "Built an app that drafts new product articles from a garment photo (React, Node.js, Express, Prisma, PostgreSQL): vision LLMs from OpenAI, Claude and Gemini fill up to 32 attributes across 283+ categories.",
+              "Every answer is mapped to the company's attribute master (department, category, allowed values), so the output matches what the catalogue accepts.",
+              "Multi-model voting with confidence weighting, a per-image cost cap, and strict validation of the model output, including replies that come back as an apology instead of JSON.",
             ],
           },
           {
@@ -188,6 +196,11 @@ export const skills = [
     items: ["Node.js", "Express.js", "FastAPI", "Celery", "Supabase (PostgreSQL)", "Supabase Edge Functions", "ASP.NET Web API", "C#", "MongoDB", "Prisma", "Redis", "JWT authentication", "Role-based access"],
   },
   {
+    area: "AI",
+    blurb: "Putting language and vision models to work, and checking what they return.",
+    items: ["OpenAI vision API", "Claude API", "Gemini API", "Multi-model voting", "Structured output validation", "Whisper", "Claude Code"],
+  },
+  {
     area: "Frontend",
     blurb: "Internal apps that people use every day.",
     items: ["React", "TypeScript", "JavaScript", "Next.js", "React Native (Expo)", "TanStack Query", "Vite", "Tailwind CSS", "shadcn/ui", "HTML & CSS"],
@@ -195,7 +208,7 @@ export const skills = [
   {
     area: "Delivery & tooling",
     blurb: "Shipping and running it.",
-    items: ["Git & GitHub", "GitHub Actions", "Docker", "Azure App Service", "Azure Container Registry", "Azure Data API Builder", "IIS", "PowerShell", "Cloudflare R2", "Cloudflare Workers", "Postman", "Claude Code"],
+    items: ["Git & GitHub", "GitHub Actions", "Docker", "Azure App Service", "Azure Container Registry", "Azure Data API Builder", "IIS", "PowerShell", "Cloudflare R2", "Cloudflare Workers", "Postman"],
   },
 ] as const;
 
