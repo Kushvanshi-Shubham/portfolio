@@ -49,7 +49,11 @@ export default function App() {
   // Scroll to the top when the page changes (not when a project dialog opens or closes).
   const lastPage = useRef(page);
   useEffect(() => {
-    if (lastPage.current !== page && !window.location.hash) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    if (lastPage.current !== page && !window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      // Tell keyboard and screen-reader users the page changed by moving focus to the new content.
+      document.getElementById("main")?.focus({ preventScroll: true });
+    }
     lastPage.current = page;
   }, [page]);
 

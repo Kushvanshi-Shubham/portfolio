@@ -35,7 +35,7 @@ export const highlights = [
   {
     value: "3.67M",
     unit: "articles",
-    label: "In an hourly Snowflake product dimension. New product variants now reach the buying system in about 10 minutes instead of 2–3 hours.",
+    label: "In an hourly Snowflake product dimension. New product variants now reach the purchase-planning app in about 10 minutes instead of 2–3 hours.",
   },
   {
     value: "200+",
@@ -167,17 +167,17 @@ export const skills = [
   {
     area: "Backend",
     blurb: "APIs, data models and access control.",
-    items: ["Node.js", "Express.js", "Supabase (PostgreSQL)", "MongoDB", "Prisma", "Redis", "JWT authentication", "Role-based access"],
+    items: ["Node.js", "Express.js", "FastAPI", "Celery", "Supabase (PostgreSQL)", "MongoDB", "Prisma", "Redis", "JWT authentication", "Role-based access"],
   },
   {
     area: "Frontend",
     blurb: "Internal apps that people use every day.",
-    items: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS", "HTML & CSS"],
+    items: ["React", "TypeScript", "JavaScript", "Next.js", "Vite", "Tailwind CSS", "HTML & CSS"],
   },
   {
     area: "Delivery & tooling",
     blurb: "Shipping and running it.",
-    items: ["Git & GitHub", "GitHub Actions", "Azure Container Registry", "IIS", "Cloudflare R2", "Postman"],
+    items: ["Git & GitHub", "GitHub Actions", "Docker", "Azure Container Registry", "Azure Data API Builder", "IIS", "Cloudflare R2", "Postman"],
   },
 ] as const;
 

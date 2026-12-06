@@ -41,7 +41,7 @@ export default function AboutPage() {
               <Link to="/projects/kliptos" className="text-link text-ink">
                 Kliptos
               </Link>
-              , a pipeline that turns trending topics into finished short videos.
+              , an AI studio that turns an idea, a script or a trend into finished Hindi, Hinglish or English Shorts.
             </p>
           </Reveal>
 

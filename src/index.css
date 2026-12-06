@@ -155,6 +155,11 @@
   .lift {
     @apply transition-[transform,border-color,box-shadow] duration-300 ease-out;
   }
+  /* Cards whose only control is a stretched button: show a clear ring for keyboard users. */
+  .lift:has(:focus-visible) {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
   .lift:hover,
   .lift:focus-within {
     @apply -translate-y-1 border-accent/50;
@@ -192,6 +197,11 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  /* The light theme's gradient fades below 3:1 contrast, so it uses plain accent text. */
+  [data-theme="paper"] .text-gradient {
+    background-image: none;
+    color: rgb(var(--accent));
   }
 }
 

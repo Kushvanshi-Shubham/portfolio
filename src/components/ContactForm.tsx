@@ -62,11 +62,11 @@ export default function ContactForm() {
       }
       setStatus({
         kind: "error",
-        message: response.status === 429 ? "Too many messages from this connection." : "The form couldn't send your message.",
+        message: response.status === 429 ? "Too many messages from this connection. Wait a few minutes, or" : "The form couldn't send your message. Try again in a moment, or",
         fallback: true,
       });
     } catch {
-      setStatus({ kind: "error", message: "The form couldn't reach the server.", fallback: true });
+      setStatus({ kind: "error", message: "Couldn't reach the server. Check your connection, or", fallback: true });
     }
   };
 
@@ -148,7 +148,7 @@ export default function ContactForm() {
             {status.message}{" "}
             {status.fallback && (
               <>
-                Please{" "}
+                please{" "}
                 <a href={mailtoFor(normalize(values))} className="text-link font-medium">
                   email me directly
                 </a>{" "}
