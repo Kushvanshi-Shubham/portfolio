@@ -105,7 +105,7 @@ export default function ExperiencePage() {
                       {index < job.positions.length - 1 && (
                         <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-rule bg-paper/60 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
                           <ArrowUp className="h-3 w-3 text-accent" aria-hidden="true" />
-                          Promoted from
+                          Earlier in the role
                         </p>
                       )}
                     </li>

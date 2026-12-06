@@ -50,7 +50,7 @@ const workProjects: Project[] = [
     slug: "sap-snowflake-pipelines",
     name: "SAP → Snowflake data platform and BI reports",
     kind: "work",
-    context: "V2 Retail · 2026 · Lead Data Engineer",
+    context: "V2 Retail · 2026 · Software Developer",
     category: "Data pipeline",
     summary: "The sync that copies SAP S/4HANA into Snowflake every day, and the reports stores, warehouses and buyers rely on.",
     problem:

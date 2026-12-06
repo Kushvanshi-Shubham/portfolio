@@ -5,7 +5,7 @@
 export const profile = {
   name: "Shubham Kushvanshi",
   /** Official job title. */
-  title: "Lead Data Engineer",
+  title: "Software Developer",
   company: "V2 Retail Ltd",
   companyShort: "V2 Retail",
   location: "Gurugram, Haryana",
@@ -58,7 +58,7 @@ export interface Position {
   groups: RoleGroup[];
 }
 
-/** One employer, with the roles held there newest first (shown like a promotion timeline). */
+/** One employer, with the roles held there newest first (shown as a timeline). */
 export interface Job {
   company: string;
   period: string;
@@ -76,7 +76,7 @@ export const experience: Job[] = [
       "An Indian fashion retailer with about 600 stores. I build and run its data platform, BI reports and internal apps, all connected to SAP S/4HANA, Snowflake and Supabase.",
     positions: [
       {
-        title: "Lead Data Engineer",
+        title: "Software Developer, leading data engineering and internal apps",
         period: "Aug 2026 – Present",
         current: true,
         summary:

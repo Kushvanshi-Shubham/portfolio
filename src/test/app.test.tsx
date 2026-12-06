@@ -83,10 +83,12 @@ describe("pages", () => {
   it("shows both roles at V2 Retail, newest first", () => {
     visit("/experience");
     const titles = screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
-    expect(titles.indexOf("Lead Data Engineer")).toBeGreaterThanOrEqual(0);
-    expect(titles.indexOf("Lead Data Engineer")).toBeLessThan(titles.indexOf("Software Developer"));
+    const current = titles.indexOf("Software Developer, leading data engineering and internal apps");
+    expect(current).toBeGreaterThanOrEqual(0);
+    expect(current).toBeLessThan(titles.indexOf("Software Developer"));
+    expect(titles.some((title) => title?.includes("Lead Data Engineer"))).toBe(false);
     expect(screen.getByText("Current")).toBeInTheDocument();
-    expect(screen.getByText(/promoted from/i)).toBeInTheDocument();
+    expect(screen.getByText(/earlier in the role/i)).toBeInTheDocument();
   });
 
   it("points every section's canonical URL at the one page", () => {
