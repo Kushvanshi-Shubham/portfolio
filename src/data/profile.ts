@@ -10,7 +10,7 @@ export const profile = {
   companyShort: "V2 Retail",
   location: "Gurugram, Haryana",
   /** One-line positioning used in the hero, page title and social previews. */
-  headline: "I build data pipelines and the internal web apps that run on them.",
+  headline: "I lead data pipelines and the internal apps that run on them.",
   intro:
     "I move retail data out of SAP S/4HANA into Snowflake, and build the React, TypeScript and Supabase apps that buyers, vendors and store teams use to act on it.",
   email: "shubhamkushvanshi@gmail.com",

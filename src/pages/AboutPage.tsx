@@ -17,8 +17,8 @@ const values = [
   },
   {
     icon: Wrench,
-    title: "Fix it in production",
-    text: "A lot of the job is unglamorous — chasing production issues and making daily processes faster and easier.",
+    title: "Ship with guardrails",
+    text: "Pull-request review, CI and a rolled-back trial before every database change, then a live check after each deploy.",
   },
 ];
 

@@ -48,7 +48,7 @@ export default function HomePage() {
             className="page-enter mt-4 font-serif text-[clamp(2.6rem,min(7.6vw,7.6vh),5.25rem)] leading-[1.02] tracking-tight"
             style={{ animationDelay: "120ms" }}
           >
-            I build data pipelines and the <em className="text-gradient pr-1">internal web apps</em> that run on them.
+            I lead data pipelines and the <em className="text-gradient pr-1">internal apps</em> that run on them.
           </h1>
           <p
             className="page-enter mt-5 max-w-[36rem] text-lg text-muted sm:text-xl sm:leading-relaxed [@media(max-height:820px)]:text-lg"

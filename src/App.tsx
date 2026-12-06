@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import Background from "@/components/Background";
@@ -10,7 +10,7 @@ import ProjectDialog from "@/components/ProjectDialog";
 import { getProject } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { EffectsContext, useEffectsState } from "@/lib/performance";
-import { RouterContext, pagePaths, useRouteState, type PageKey } from "@/lib/route";
+import { RouterContext, pagePaths, scrollLock, scrollToSection, sectionId, useRouteState, type PageKey } from "@/lib/route";
 import { useTheme } from "@/lib/theme";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
@@ -33,9 +33,12 @@ const titles: Record<PageKey, string> = {
   contact: `Contact · ${profile.name}`,
 };
 
+// The sections of the one page, top to bottom.
+const sections: PageKey[] = ["home", "projects", "experience", "skills", "about", "resume", "contact"];
+
 export default function App() {
-  const router = useRouteState();
-  const { route, navigate } = router;
+  const routeState = useRouteState();
+  const { route, navigate } = routeState;
   const { theme, setTheme } = useTheme();
   const effects = useEffectsState();
   // True when a project dialog was opened by clicking inside the site, so closing can go "back".
@@ -46,33 +49,61 @@ export default function App() {
   const activeProject = slug ? getProject(slug) : undefined;
   const notFound = route.kind === "not-found" || (slug !== undefined && !activeProject);
 
-  // Scroll to the top when the page changes (not when a project dialog opens or closes).
-  const lastPage = useRef(page);
-  useEffect(() => {
-    if (lastPage.current !== page && !window.location.hash) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-      // Tell keyboard and screen-reader users the page changed by moving focus to the new content.
-      document.getElementById("main")?.focus({ preventScroll: true });
-    }
-    lastPage.current = page;
-  }, [page]);
+  // The section on screen. Follows navigation right away, then scrolling.
+  const [active, setActive] = useState<PageKey | null>(page);
+  useEffect(() => setActive(page), [page]);
 
-  // Each page is its own canonical URL (index.html ships the homepage's).
+  // A link straight to a section ("/skills") opens the page scrolled to it.
+  useEffect(() => {
+    // The browser's own scroll restore would fight the jump to the linked section.
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    if (!page || page === "home" || notFound) return;
+    const jump = () => scrollToSection(page, { smooth: false });
+    jump();
+    window.addEventListener("load", jump, { once: true });
+    return () => window.removeEventListener("load", jump);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Scroll spy: mark the section crossing the middle of the screen, and keep the URL in step with it.
+  const slugRef = useRef(slug);
+  slugRef.current = slug;
+  useEffect(() => {
+    if (notFound || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((entry) => entry.isIntersecting);
+        if (!hit || performance.now() < scrollLock.until) return;
+        const key = sections.find((section) => sectionId(section) === hit.target.id);
+        if (!key) return;
+        setActive(key);
+        if (!slugRef.current && window.location.pathname !== pagePaths[key]) {
+          window.history.replaceState(window.history.state, "", pagePaths[key]);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const section of sections) {
+      const node = document.getElementById(sectionId(section));
+      if (node) observer.observe(node);
+    }
+    return () => observer.disconnect();
+  }, [notFound]);
+
+  // It is one page now, so every section shares the homepage's canonical URL.
   useEffect(() => {
     if (notFound) return;
-    const path = page === "home" || !page ? "/" : slug ? `/projects/${slug}` : `/${page}`;
-    const url = `${profile.siteUrl}${path}`;
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
-    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-  }, [page, slug, notFound]);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `${profile.siteUrl}/`);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", `${profile.siteUrl}/`);
+  }, [notFound]);
 
   useEffect(() => {
     document.title = notFound
       ? `Page not found · ${profile.name}`
       : activeProject
         ? `${activeProject.name} · ${profile.name}`
-        : titles[page ?? "home"];
-  }, [page, activeProject, notFound]);
+        : titles[active ?? "home"];
+  }, [active, activeProject, notFound]);
 
   const openProject = useCallback(
     (next: string) => {
@@ -87,29 +118,35 @@ export default function App() {
       openedInApp.current = false;
       window.history.back();
     } else {
-      navigate("/projects", { replace: true });
+      navigate("/projects", { replace: true, scroll: false });
     }
   }, [navigate]);
 
+  const router = useMemo(() => ({ ...routeState, active }), [routeState, active]);
+
   const content = useMemo(() => {
     if (notFound) return <NotFound />;
-    switch (page) {
-      case "projects":
-        return <ProjectsPage onOpen={openProject} />;
-      case "experience":
-        return <ExperiencePage />;
-      case "skills":
-        return <SkillsPage />;
-      case "about":
-        return <AboutPage />;
-      case "resume":
-        return <ResumePage />;
-      case "contact":
-        return <ContactPage />;
-      default:
-        return <HomePage />;
-    }
-  }, [page, notFound, openProject]);
+    const body: Record<PageKey, React.ReactNode> = {
+      home: <HomePage />,
+      projects: <ProjectsPage onOpen={openProject} />,
+      experience: <ExperiencePage />,
+      skills: <SkillsPage />,
+      about: <AboutPage />,
+      resume: <ResumePage />,
+      contact: <ContactPage />,
+    };
+    return sections.map((section) => (
+      <section
+        key={section}
+        id={sectionId(section)}
+        tabIndex={-1}
+        aria-label={section === "home" ? "Introduction" : section[0].toUpperCase() + section.slice(1)}
+        className="outline-none"
+      >
+        {body[section]}
+      </section>
+    ));
+  }, [notFound, openProject]);
 
   return (
     <RouterContext.Provider value={router}>
@@ -120,18 +157,18 @@ export default function App() {
         >
           Skip to content
         </a>
-        <Background variant={page === "home" && !notFound ? "hero" : "ambient"} />
+        <Background variant={notFound ? "ambient" : "hero"} />
         <Header theme={theme} onThemeChange={setTheme} />
-        <main id="main" tabIndex={-1} key={notFound ? "404" : page} className="page-enter min-h-[70vh] outline-none">
+        <main id="main" tabIndex={-1} className="page-enter min-h-[70vh] outline-none">
           {content}
         </main>
-        {page !== "home" && !notFound ? <Footer /> : null}
-        {page !== "home" && <BackToTop />}
-        {page === "projects" && <ProjectDialog project={activeProject} onClose={closeProject} onNavigate={openProject} />}
+        <Footer />
+        <BackToTop />
+        {!notFound && <ProjectDialog project={activeProject} onClose={closeProject} onNavigate={openProject} />}
         {onVercel && (
           <>
             <Analytics />
-            <SpeedInsights route={notFound ? "/404" : slug ? "/projects/[slug]" : pagePaths[page ?? "home"]} />
+            <SpeedInsights route={notFound ? "/404" : "/"} />
           </>
         )}
       </EffectsContext.Provider>

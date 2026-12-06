@@ -22,7 +22,7 @@ export default function PageHeader({ number, eyebrow, title, intro, children }: 
           )}
           {eyebrow}
         </p>
-        <h1 className="page-title mt-4 max-w-[18ch]">{title}</h1>
+        <h2 className="page-title mt-4 max-w-[18ch]">{title}</h2>
         {intro && <p className="mt-5 max-w-2xl text-lg text-muted sm:text-xl sm:leading-relaxed">{intro}</p>}
         {children}
       </Reveal>

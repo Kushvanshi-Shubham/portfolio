@@ -2,7 +2,7 @@ import { nav } from "@/data/nav";
 import Link from "@/components/Link";
 import { profile } from "@/data/profile";
 
-const strip = ["Data pipelines", "SAP → Snowflake", "React & Node.js", "Internal tools", "Building Kliptos", "Gurugram, India"];
+const strip = ["Data platform", "SAP → Snowflake", "BI reports", "React · TypeScript · Supabase", "Internal apps", "Building Kliptos", "Gurugram, India"];
 
 export default function Footer() {
   return (

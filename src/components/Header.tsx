@@ -15,11 +15,10 @@ interface Props {
 }
 
 export default function Header({ theme, onThemeChange }: Props) {
-  const { route } = useRouter();
+  const { active } = useRouter();
   const { lite, toggle } = useEffects();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const active = route.kind === "page" ? route.page : null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,7 +27,6 @@ export default function Header({ theme, onThemeChange }: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [active]);
 
   useEffect(() => {
     if (!open) return;
@@ -72,7 +70,7 @@ export default function Header({ theme, onThemeChange }: Props) {
                   <li key={item.page}>
                     <Link
                       to={item.href}
-                      aria-current={current ? "page" : undefined}
+                      aria-current={current ? "location" : undefined}
                       className={cn(
                         "block rounded-full px-3.5 py-1.5 text-[0.92rem] transition-colors",
                         current ? "bg-ink text-paper" : "text-muted hover:text-ink",
@@ -133,7 +131,7 @@ export default function Header({ theme, onThemeChange }: Props) {
                 <li key={item.page} className="menu-item border-b border-rule/70" style={{ "--i": index } as React.CSSProperties}>
                   <Link
                     to={item.href}
-                    aria-current={item.page === active ? "page" : undefined}
+                    aria-current={item.page === active ? "location" : undefined}
                     onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-baseline gap-4 py-3.5 font-serif text-[2rem] leading-none tracking-tight transition-colors",

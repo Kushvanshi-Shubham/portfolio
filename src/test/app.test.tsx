@@ -36,12 +36,13 @@ describe("pages", () => {
     for (const link of resume) expect(link).toHaveAttribute("href", profile.resume.href);
   });
 
-  it("keeps Home to one screen: no footer, and a link to the current project", () => {
+  it("is one scrolling page: every section in order, one h1, a footer, and a link to the current project", () => {
     visit("/");
-    expect(screen.queryByRole("contentinfo")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /now building\s*kliptos/i })).toHaveAttribute("href", "/projects/kliptos");
-    visit("/about");
+    const ids = [...document.querySelectorAll("main > section")].map((section) => section.id);
+    expect(ids).toEqual(["home", "projects", "experience", "skills", "about", "resume", "contact"].map((key) => `section-${key}`));
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole("contentinfo").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /now building\s*kliptos/i })).toHaveAttribute("href", "/projects/kliptos");
   });
 
   it("opens the full-screen mobile menu with numbered links and closes it on Escape", async () => {
@@ -57,14 +58,14 @@ describe("pages", () => {
     expect(document.documentElement.style.overflow).toBe("");
   });
 
-  it("navigates between pages without a reload and marks the current page", async () => {
+  it("scrolls to a section from the menu and marks it as current", async () => {
     const user = userEvent.setup();
     visit("/");
     const nav = screen.getAllByRole("navigation", { name: "Main" })[0];
     await user.click(within(nav).getByRole("link", { name: "Skills" }));
+    await waitFor(() => expect(document.activeElement?.id).toBe("section-skills"));
     expect(window.location.pathname).toBe("/skills");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("What I work with");
-    expect(within(nav).getByRole("link", { name: "Skills" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Skills" })).toHaveAttribute("aria-current", "location");
     expect(document.title).toMatch(/^Skills/);
   });
 
@@ -76,7 +77,7 @@ describe("pages", () => {
     ["/projects", /Systems in daily use/],
   ])("loads %s directly", (path, heading) => {
     visit(path);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(heading);
+    expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
   });
 
   it("shows both roles at V2 Retail, newest first", () => {
@@ -88,12 +89,12 @@ describe("pages", () => {
     expect(screen.getByText(/promoted from/i)).toBeInTheDocument();
   });
 
-  it("points the canonical URL at the current page", () => {
+  it("points every section's canonical URL at the one page", () => {
     const link = document.createElement("link");
     link.rel = "canonical";
     document.head.appendChild(link);
     visit("/skills");
-    expect(link.getAttribute("href")).toBe(`${profile.siteUrl}/skills`);
+    expect(link.getAttribute("href")).toBe(`${profile.siteUrl}/`);
     link.remove();
   });
 
