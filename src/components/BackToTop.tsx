@@ -2,13 +2,19 @@ import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Floating "back to top" button that appears once you've scrolled a screen down. */
+/** Floating "back to top" button: appears when you scroll back up after going at least a screen down. */
 export default function BackToTop() {
   const [show, setShow] = useState(false);
 
+  // Shown only while scrolling back up (or at the very end), so it never sits on top of text you're reading.
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight);
-    onScroll();
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 160;
+      if (Math.abs(y - lastY) > 4 || atEnd) setShow(y > window.innerHeight && (y < lastY || atEnd));
+      lastY = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

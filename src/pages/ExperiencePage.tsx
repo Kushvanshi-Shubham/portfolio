@@ -1,4 +1,5 @@
-import { ArrowUp, Download } from "lucide-react";
+import { useId, useState } from "react";
+import { ArrowUp, ChevronDown, Download } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import WorkFlow from "@/components/WorkFlow";
@@ -95,12 +96,7 @@ export default function ExperiencePage() {
                         <div className="mt-6 space-y-7">
                           {position.groups.map((group, groupIndex) => (
                             <Reveal key={group.heading} delay={groupIndex * 80} className="border-l-2 border-accent/40 pl-5">
-                              <h4 className="font-medium">{group.heading}</h4>
-                              <ul className="mt-3 space-y-2.5 text-[0.98rem] leading-relaxed text-muted">
-                                {group.points.map((point) => (
-                                  <li key={point}>{point}</li>
-                                ))}
-                              </ul>
+                              <GroupPoints heading={group.heading} points={group.points} />
                             </Reveal>
                           ))}
                         </div>
@@ -126,6 +122,39 @@ export default function ExperiencePage() {
           </Reveal>
         </aside>
       </div>
+    </>
+  );
+}
+
+/** On phones only the first points show, with a button for the rest; larger screens show everything. */
+const PHONE_PREVIEW = 2;
+
+function GroupPoints({ heading, points }: { heading: string; points: string[] }) {
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+  const hidden = points.length - PHONE_PREVIEW;
+  return (
+    <>
+      <h4 className="font-medium">{heading}</h4>
+      <ul id={listId} className="mt-3 space-y-2.5 text-[0.98rem] leading-relaxed text-muted">
+        {points.map((point, index) => (
+          <li key={point} className={cn(!open && index >= PHONE_PREVIEW && "max-sm:hidden")}>
+            {point}
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((value) => !value)}
+          className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-rule bg-surface/60 px-3 text-sm text-muted transition-colors hover:border-accent/60 hover:text-ink sm:hidden"
+        >
+          {open ? "Show fewer" : `Show ${hidden} more`}
+          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 }
