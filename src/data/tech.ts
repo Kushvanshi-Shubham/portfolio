@@ -1,5 +1,10 @@
 import {
   siCelery,
+  siClaude,
+  siCloudflareworkers,
+  siDotnet,
+  siReactquery,
+  siShadcnui,
   siDocker,
   siFfmpeg,
   siCloudflare,
@@ -31,7 +36,7 @@ import {
   siWhatsapp,
   siZod,
 } from "simple-icons";
-import { Boxes, Cloud, Database, Gauge, Layers, Mic, RefreshCw, Server, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
+import { Boxes, Cloud, Database, Gauge, Layers, Mic, RefreshCw, Scale, Server, ShieldCheck, SquareTerminal, Workflow, type LucideIcon } from "lucide-react";
 
 /**
  * Logos for the technologies named in profile.ts and projects.ts.
@@ -105,6 +110,16 @@ const marks: Record<string, TechMark> = {
   "gemini api": brand(siGooglegemini),
   zod: brand(siZod),
   "chrome extension": brand(siGooglechrome),
+  "incremental loads": generic("MERGE", RefreshCw),
+  "data reconciliation": generic("Reconcile", Scale),
+  "asp.net web api": brand(siDotnet),
+  "c#": brand(siDotnet),
+  "tanstack query": brand(siReactquery),
+  "shadcn/ui": brand(siShadcnui),
+  "cloudflare workers": brand(siCloudflareworkers),
+  "azure app service": generic("Azure", Cloud),
+  powershell: generic("PowerShell", SquareTerminal),
+  "claude code": brand(siClaude),
 };
 
 export function techMark(name: string): TechMark | undefined {

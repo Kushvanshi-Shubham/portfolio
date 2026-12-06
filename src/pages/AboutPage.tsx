@@ -32,8 +32,9 @@ export default function AboutPage() {
           <Reveal className="max-w-2xl space-y-5 text-lg leading-relaxed">
             <p>
               I joined {profile.company} in Gurugram as a Software Developer in September 2025 and was promoted to {profile.title} in
-              August 2026 — a little over a year of building data and software for a retail business. My work splits between two jobs that turn out to be closely linked: getting data out of SAP and into a shape
-              people can report on, and building the internal web apps that teams and vendors use every day.
+              August 2026 — about 15 months of building data and software for a fashion retailer with around 600 stores. My work splits between two jobs that turn out to be closely linked: getting data out of SAP and into a shape
+              people can report on, and building the internal apps that buyers, vendors and staff use every day. I run most of it as
+              parallel AI-assisted workstreams, with pull-request review, CI and a rolled-back trial before every database change.
             </p>
             <p className="text-muted">
               Before V2 Retail I learned full-stack development by building personal projects with React, Node.js and MongoDB, and

@@ -1,8 +1,8 @@
 const flow = [
   { label: "SAP", detail: "RFC · OData" },
   { label: "Snowflake", detail: "raw → cleaned → reporting" },
-  { label: "SQL Server & reports", detail: "ARS stock and ageing" },
-  { label: "Internal apps", detail: "SRM portal · purchase planning" },
+  { label: "BI reports", detail: "Sales · inventory · T&A · ARS" },
+  { label: "Internal apps", detail: "Buying platform · supplier portal" },
 ];
 
 /** "Where my work sits" — the path data takes through the systems I work on. */
